@@ -105,7 +105,7 @@ Watch mid-run to pause at your current position. Give a landing 1.8 seconds of c
 
 Open [ios/Downhill.xcodeproj](ios/Downhill.xcodeproj) in Xcode, pick an iPhone or a simulator and press Run. To use your own phone, choose your team under Signing & Capabilities first. It needs iOS 18 or later.
 
-- **Touch:** drag on the left to carve, up to tuck, down to brake. Hold Jump to crouch and let go at the lip. In the air, drag to spin, hold Grab, or tap a flip. Game controllers work too.
+- **Touch:** drag on the left to carve, down to brake. Hold Duck, or drag up, to stay low and go faster. Hold Jump to crouch and let go at the lip. In the air, drag to spin, hold Grab, or tap a flip. Pause to restart or quit to the title. Quit on the title closes the app. Game controllers work too.
 - **iPhone Duo:** play on the outer screen or unfold for the big one. Stand it half open and the mountain fills the upright half while the controls take the flat half. Folding, unfolding or rotating during a run pauses it.
 - **Replays:** share a widescreen or vertical video from the pause or results screen.
 

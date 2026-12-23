@@ -108,6 +108,20 @@ struct Game {
             sim.flipAsk = 0;
         }
     }
+    // Leave the run and go back to the title at the top of the mountain.
+    void home() {
+        reel.reset();
+        playback = replay::Player{};
+        mode = M_TITLE;
+        returnMode = M_RESULTS;
+        modeT = open = 0;
+        acc = 0;
+        spaceBlock = true;
+        scored = false;
+        hudA = pauseA = resA = 0;
+        cam = CamRig{};
+        boot(W);
+    }
     // returns true once per run, on the tick the score becomes final: a quick restart after the line still keeps a best
     bool tick(float dt, const Input& raw) {
         dt = mn(dt, .1f);

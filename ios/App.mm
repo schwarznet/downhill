@@ -180,7 +180,7 @@ static const CGFloat kReach = 46;
 }
 // Thumbs miss. Accept touches a little outside the drawn circle.
 - (BOOL)pointInside:(CGPoint)p withEvent:(UIEvent*)e {
-    return CGRectContainsPoint(CGRectInset(self.bounds, -8, -8), p);
+    return CGRectContainsPoint(CGRectInset(self.bounds, -5, -5), p);
 }
 - (void)touchesBegan:(NSSet<UITouch*>*)touches withEvent:(UIEvent*)e {
     if (_touch)
@@ -272,7 +272,7 @@ static const CGFloat kReach = 46;
     PassView *_hud, *_controls;
     UIView* _deck;
     StickView* _stick;
-    HoldButton *_jump, *_back, *_front;
+    HoldButton *_jump, *_duck, *_back, *_front;
     UIButton *_pauseButton, *_skip;
     UILabel *_score, *_gates, *_speed, *_clock, *_wait;
     PillLabel *_call, *_hint, *_arrow, *_notice;
@@ -371,9 +371,10 @@ static const CGFloat kReach = 46;
     [_root addSubview:_controls];
     _stick = [StickView new];
     _jump = [[HoldButton alloc] initWithTitle:@"Jump" name:@"Jump. Hold to crouch, let go to jump." size:96];
+    _duck = [[HoldButton alloc] initWithTitle:@"Duck" name:@"Duck. Hold to stay low and go faster." size:66];
     _back = [[HoldButton alloc] initWithTitle:@"Back\nflip" name:@"Backflip" size:66];
     _front = [[HoldButton alloc] initWithTitle:@"Front\nflip" name:@"Frontflip" size:66];
-    for (UIView* v in @[ _stick, _jump, _back, _front ])
+    for (UIView* v in @[ _stick, _jump, _back, _duck, _front ])
         [_controls addSubview:v];
     __weak GameViewController* me = self;
     _pauseButton = [self round:@"pause.fill" name:@"Pause" act:^{ [me perform:A_PAUSE]; }];
@@ -568,10 +569,11 @@ static const CGFloat kReach = 46;
     const CGFloat half = book ? CGRectGetMinX(fold) - hands.origin.x : hands.size.width / 2 - 12;
     _stick.frame = CGRectMake(hands.origin.x, H - reach, half, reach);
     _jump.center = CGPointMake(X - 56, H - 56);
-    _back.center = CGPointMake(X - 56 - 88, H - 40);
-    _front.center = CGPointMake(X - 56 + 10, H - 56 - 92);
-    if (hands.size.width < 380) // beside the narrowest stick, keep the arc tight
-        _back.center = CGPointMake(X - 56 - 80, H - 62);
+    // Back flip, duck and front flip fan round the jump button, a thumb's roll apart.
+    const CGFloat fan = 100, diagonal = fan * std::sqrt(.5);
+    _back.center = CGPointMake(X - 56 - fan, H - 56);
+    _duck.center = CGPointMake(X - 56 - diagonal, H - 56 - diagonal);
+    _front.center = CGPointMake(X - 56, H - 56 - fan);
 
     // Menus: beside the picture when there is width for it, along the bottom when there is not, and on the
     // flat half when the phone is standing. Text never runs across the fold.
@@ -699,7 +701,10 @@ static const CGFloat kReach = 46;
         [self say:@"Steer through the blue gates, hit the jumps, land facing downhill."
              font:menuFace(15, false)
             color:UIColor.whiteColor];
-        [self line:@[ [self choice:@"Start run" symbol:nil main:YES act:^{ [me perform:A_START]; }] ]];
+        [self line:@[
+            [self choice:@"Start run" symbol:nil main:YES act:^{ [me perform:A_START]; }],
+            [self choice:@"Quit" symbol:@"xmark" main:NO act:^{ [me perform:A_QUIT]; }]
+        ]];
         if (best.score > 0)
             [self say:[NSString stringWithFormat:@"Personal best  %@  ·  %@", str(Sim::commas(best.score)),
                                                  str(UI::clockS(best.time))]
@@ -713,7 +718,8 @@ static const CGFloat kReach = 46;
             [self choice:_g->muted ? @"Sound off" : @"Sound on"
                   symbol:_g->muted ? @"speaker.slash.fill" : @"speaker.wave.2.fill"
                     main:NO
-                     act:^{ [me perform:A_MUTE]; }]
+                     act:^{ [me perform:A_MUTE]; }],
+            [self choice:@"Quit run" symbol:@"xmark" main:NO act:^{ [me perform:A_QUIT]; }]
         ];
         for (UIButton* b in _padRows) {
             b.layer.cornerRadius = 12;
@@ -727,8 +733,9 @@ static const CGFloat kReach = 46;
                     main:NO
                      act:^{ [me toggleVibration]; }]
         ]];
+        [self line:@[ _padRows[3] ]];
         [self replayChoices];
-        [self say:@"Drag to carve, up to tuck, down to brake. Hold Jump to crouch and let go at the lip. In the air, "
+        [self say:@"Drag to carve, down to brake. Hold Duck for speed. Hold Jump and let go at the lip. In the air, "
                   @"drag to spin, hold Grab, or flip."
              font:menuFace(13, false)
             color:tone(WHITE, .85)];
@@ -746,7 +753,10 @@ static const CGFloat kReach = 46;
             [self say:[NSString stringWithFormat:@"Best trick  %@  +%@", str(s.bestName), str(Sim::commas(s.bestTrick))]
                  font:menuFace(14)
                 color:tone(ICE)];
-        [self line:@[ [self choice:@"Ride again" symbol:nil main:YES act:^{ [me perform:A_START]; }] ]];
+        [self line:@[
+            [self choice:@"Ride again" symbol:nil main:YES act:^{ [me perform:A_START]; }],
+            [self choice:@"Quit" symbol:@"xmark" main:NO act:^{ [me perform:A_QUIT]; }]
+        ]];
         [self replayChoices];
     }
     [_root setNeedsLayout];
@@ -768,9 +778,8 @@ static const CGFloat kReach = 46;
         return;
     _byPad = on;
     [_stick letGo];
-    [_jump letGo];
-    [_back letGo];
-    [_front letGo];
+    for (HoldButton* b in @[ _jump, _duck, _back, _front ])
+        [b letGo];
     [self showControls];
 }
 - (void)showControls {
@@ -788,9 +797,8 @@ static const CGFloat kReach = 46;
 // ------------------------------------------------ actions
 - (void)letGo {
     [_stick letGo];
-    [_jump letGo];
-    [_back letGo];
-    [_front letGo];
+    for (HoldButton* b in @[ _jump, _duck, _back, _front ])
+        [b letGo];
     _pad.reset(readPad(_controller.extendedGamepad));
 }
 - (void)perform:(Act)a {
@@ -804,6 +812,14 @@ static const CGFloat kReach = 46;
     const bool muted = _g->muted;
     if (a == A_PAUSE)
         _g->pause();
+    else if (a == A_QUIT) { // a run quits to the title, and the title quits the app
+        if (_g->mode == M_TITLE) {
+            [self close];
+            return;
+        }
+        if (_g->mode == M_PAUSE || _g->mode == M_RESULTS)
+            _g->home();
+    }
     else
         _g->act(a);
     if (muted != _g->muted) {
@@ -813,6 +829,17 @@ static const CGFloat kReach = 46;
     if (old != _g->mode || a == A_RESTART)
         [self letGo];
     [self refreshMenu];
+}
+// Fade out first, so that closing does not look like a crash.
+- (void)close {
+    _root.userInteractionEnabled = NO;
+    [self rest];
+    [NSUserDefaults.standardUserDefaults synchronize];
+    [UIView animateWithDuration:.3
+        animations:^{ self->_root.alpha = 0; }
+        completion:^(BOOL) {
+          _exit(0); // skip global destructors, the GPU may still be finishing a frame
+        }];
 }
 - (void)share:(BOOL)tall {
     if (!_g->reel.best || (_g->mode != M_RESULTS && _g->mode != M_PAUSE))
@@ -1015,7 +1042,7 @@ static const CGFloat kReach = 46;
         hint = @"Gate 8:  gold left for air,  blue right for speed";
     else if (_g->firstRun && s.phase == RIDE && !_byPad) {
         if (s.clock < 5.5f)
-            hint = @"Drag on the left to carve. Up tucks, down brakes.";
+            hint = @"Drag on the left to carve. Hold Duck for speed.";
         else if (s.p.z > 112 && s.p.z < 172)
             hint = @"Hold Jump to crouch. Let go at the blue line.";
         else if (s.p.z >= 172 && s.p.z < 268 && s.air && s.big && !s.flipN)
@@ -1052,15 +1079,15 @@ static const CGFloat kReach = 46;
     }
     Input in;
     in.steer = _stick.steer;
-    in.up = _stick.tuck;
+    in.up = [_duck take] ? 1 : _stick.tuck;
     in.brake = _stick.brake;
     in.jump = [_jump take];
     in.flip = float([_front take]) - float([_back take]);
     if (_controller) {
         const Act a = _pad.frame(_g->mode, _g->modeT, in);
-        _pad.row = std::min(_pad.row, 2); // the phone has no full screen or quit
+        _pad.row = std::min(_pad.row, 3);
         if (a != A_NONE)
-            [self perform:a];
+            [self perform:a == A_FULL ? A_QUIT : a]; // with no full screen here, Quit is the fourth row
         for (NSUInteger i = 0; i < _padRows.count; i++)
             _padRows[i].layer.borderWidth = _byPad && _g->mode == M_PAUSE && (int)i == _pad.row ? 3 : 0;
         if (_job)
@@ -1112,8 +1139,9 @@ static const CGFloat kReach = 46;
     }
     _gov.feed(t, r.done.load(), r.turnMs.load());
     if (_stats && t - _statT > 2) {
-        NSLog(@"stats: %.1f fps  GPU %.1f ms  tier %d  %dx%d in %dx%d  z %.0f  score %ld  memory %.2f GB",
+        NSLog(@"stats: %.1f fps  GPU %.1f ms  tier %d  %dx%d in %dx%d  z %.0f  score %ld  duck %.2f  %.0f km/h  memory %.2f GB",
               _frames / (t - _statT), r.gpuMs.load(), _gov.lvl, r.T.W, r.T.H, dw, dh, s.p.z, s.score,
+              s.tuckS, s.spd * 3.6f,
               r.dev.currentAllocatedSize / 1e9);
         _statT = t;
         _frames = 0;
