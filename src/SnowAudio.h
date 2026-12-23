@@ -12,6 +12,7 @@
 #pragma once
 
 #include <AudioToolbox/AudioToolbox.h>
+#include <TargetConditionals.h>
 
 #include <algorithm>
 #include <array>
@@ -1317,13 +1318,18 @@ class SnowAudio {
         retry_ = std::chrono::steady_clock::now() + std::chrono::seconds(5);
         AudioComponentDescription wanted{};
         wanted.componentType = kAudioUnitType_Output;
+#if TARGET_OS_IPHONE
+        wanted.componentSubType = kAudioUnitSubType_RemoteIO;
+#else
         wanted.componentSubType = kAudioUnitSubType_DefaultOutput;
+#endif
         wanted.componentManufacturer = kAudioUnitManufacturer_Apple;
         AudioComponent component = AudioComponentFindNext(nullptr, &wanted);
         AudioUnit unit = nullptr;
         if (!component || AudioComponentInstanceNew(component, &unit) != noErr || !unit)
             return;
 
+#if !TARGET_OS_IPHONE
         AudioDeviceID device = 0;
         UInt32 size = sizeof(device);
         const OSStatus query = AudioUnitGetProperty(unit, kAudioOutputUnitProperty_CurrentDevice,
@@ -1332,6 +1338,7 @@ class SnowAudio {
             AudioComponentInstanceDispose(unit);
             return;
         }
+#endif
 
         AudioStreamBasicDescription format{};
         format.mSampleRate = snowaudio_detail::kRate;

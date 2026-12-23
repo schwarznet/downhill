@@ -1,0 +1,62 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1; classes = {}; objectVersion = 56;
+	objects = {
+		D00000000000000000000001 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = App.mm; sourceTree = "<group>"; };
+		D00000000000000000000002 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		D00000000000000000000003 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D00000000000000000000004 = {isa = PBXFileReference; explicitFileType = text; name = Shared.metal; path = ../src/Shared.metal; sourceTree = "<group>"; };
+		D00000000000000000000005 = {isa = PBXFileReference; explicitFileType = text; name = Shaders.metal; path = ../src/Shaders.metal; sourceTree = "<group>"; };
+		D00000000000000000000006 = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		D00000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Downhill.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D00000000000000000000020 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Game.h; sourceTree = "<group>"; };
+		D00000000000000000000021 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Renderer.h; sourceTree = "<group>"; };
+		D00000000000000000000022 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Sim.h; sourceTree = "<group>"; };
+		D00000000000000000000023 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = World.h; sourceTree = "<group>"; };
+		D00000000000000000000024 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Rider.h; sourceTree = "<group>"; };
+		D00000000000000000000025 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Replay.h; sourceTree = "<group>"; };
+		D00000000000000000000026 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Controller.h; sourceTree = "<group>"; };
+		D00000000000000000000027 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ControllerHaptics.h; sourceTree = "<group>"; };
+		D00000000000000000000028 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = FilmExport.h; sourceTree = "<group>"; };
+		D00000000000000000000029 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Movie.h; sourceTree = "<group>"; };
+		D0000000000000000000002A = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SnowAudio.h; sourceTree = "<group>"; };
+		D0000000000000000000002B = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = UI.h; sourceTree = "<group>"; };
+		D00000000000000000000011 = {isa = PBXBuildFile; fileRef = D00000000000000000000001; };
+		D00000000000000000000012 = {isa = PBXBuildFile; fileRef = D00000000000000000000002; };
+		D00000000000000000000014 = {isa = PBXBuildFile; fileRef = D00000000000000000000004; };
+		D00000000000000000000015 = {isa = PBXBuildFile; fileRef = D00000000000000000000005; };
+		D00000000000000000000016 = {isa = PBXBuildFile; fileRef = D00000000000000000000006; };
+		D00000000000000000000040 = {isa = PBXGroup; sourceTree = "<group>"; children = (D00000000000000000000001, D00000000000000000000002, D00000000000000000000003, D00000000000000000000041, D00000000000000000000004, D00000000000000000000005, D00000000000000000000006, D00000000000000000000042); };
+		D00000000000000000000041 = {isa = PBXGroup; name = src; path = ../src; sourceTree = "<group>"; children = (D00000000000000000000020, D00000000000000000000021, D00000000000000000000022, D00000000000000000000023, D00000000000000000000024, D00000000000000000000025, D00000000000000000000026, D00000000000000000000027, D00000000000000000000028, D00000000000000000000029, D0000000000000000000002A, D0000000000000000000002B); };
+		D00000000000000000000042 = {isa = PBXGroup; name = Products; sourceTree = "<group>"; children = (D00000000000000000000007); };
+		D00000000000000000000050 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (D00000000000000000000011); runOnlyForDeploymentPostprocessing = 0; };
+		D00000000000000000000051 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (D00000000000000000000012, D00000000000000000000014, D00000000000000000000015, D00000000000000000000016); runOnlyForDeploymentPostprocessing = 0; };
+		D00000000000000000000060 = {isa = PBXNativeTarget; name = Downhill; productName = Downhill; productReference = D00000000000000000000007; productType = "com.apple.product-type.application"; buildConfigurationList = D00000000000000000000071; buildPhases = (D00000000000000000000050, D00000000000000000000051); buildRules = (); dependencies = (); };
+		D00000000000000000000061 = {isa = PBXProject; attributes = {LastUpgradeCheck = 2700; }; buildConfigurationList = D00000000000000000000070; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = D00000000000000000000040; productRefGroup = D00000000000000000000042; projectDirPath = ""; projectRoot = ""; targets = (D00000000000000000000060); };
+		D00000000000000000000080 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+ALWAYS_SEARCH_USER_PATHS = NO; CLANG_CXX_LANGUAGE_STANDARD = "gnu++17"; CLANG_ENABLE_OBJC_ARC = YES; CLANG_ENABLE_OBJC_WEAK = YES;
+IPHONEOS_DEPLOYMENT_TARGET = 18.0; SDKROOT = iphoneos; ARCHS = arm64;
+GCC_OPTIMIZATION_LEVEL = 2; GCC_PREPROCESSOR_DEFINITIONS = "DEBUG=1"; DEBUG_INFORMATION_FORMAT = dwarf; ONLY_ACTIVE_ARCH = YES; ENABLE_TESTABILITY = YES;
+		}; };
+		D00000000000000000000081 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+ALWAYS_SEARCH_USER_PATHS = NO; CLANG_CXX_LANGUAGE_STANDARD = "gnu++17"; CLANG_ENABLE_OBJC_ARC = YES; CLANG_ENABLE_OBJC_WEAK = YES;
+IPHONEOS_DEPLOYMENT_TARGET = 18.0; SDKROOT = iphoneos; ARCHS = arm64;
+GCC_OPTIMIZATION_LEVEL = 3; GCC_PREPROCESSOR_DEFINITIONS = "NDEBUG=1"; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; VALIDATE_PRODUCT = YES;
+		}; };
+		D00000000000000000000082 = {isa = XCBuildConfiguration; name = Debug; buildSettings = {
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0;
+GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.schwarznet.downhill; PRODUCT_NAME = Downhill;
+TARGETED_DEVICE_FAMILY = "1,2"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+OTHER_LDFLAGS = ("-framework", UIKit, "-framework", Metal, "-framework", MetalKit, "-framework", QuartzCore, "-framework", GameController, "-framework", CoreHaptics, "-framework", AVFoundation, "-framework", AudioToolbox, "-framework", CoreMedia, "-framework", CoreVideo, "-framework", CoreGraphics, "-framework", CoreText);
+		}; };
+		D00000000000000000000083 = {isa = XCBuildConfiguration; name = Release; buildSettings = {
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 1.0;
+GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.schwarznet.downhill; PRODUCT_NAME = Downhill;
+TARGETED_DEVICE_FAMILY = "1,2"; LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+OTHER_LDFLAGS = ("-framework", UIKit, "-framework", Metal, "-framework", MetalKit, "-framework", QuartzCore, "-framework", GameController, "-framework", CoreHaptics, "-framework", AVFoundation, "-framework", AudioToolbox, "-framework", CoreMedia, "-framework", CoreVideo, "-framework", CoreGraphics, "-framework", CoreText);
+		}; };
+		D00000000000000000000070 = {isa = XCConfigurationList; buildConfigurations = (D00000000000000000000080, D00000000000000000000081); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		D00000000000000000000071 = {isa = XCConfigurationList; buildConfigurations = (D00000000000000000000082, D00000000000000000000083); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = D00000000000000000000061;
+}
